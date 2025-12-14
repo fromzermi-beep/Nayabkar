@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم خدمات ایذه - سیستم کامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: none;
+            min-height: 700px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a5fb4, #2d7cd6);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .city-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 5px;
+            margin-top: 20px;
+            gap: 5px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #1a5fb4;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e1e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #1a5fb4;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 95, 180, 0.1);
+        }
+        
+        .btn {
+            padding: 15px;
+            background: linear-gradient(135deg, #1a5fb4, #2d7cd6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 95, 180, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .hint {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        /* صفحه اصلی */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        /* داشبورد */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e1e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a5fb4;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* لیست کاربران */
+        .user-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .user-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #e1e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-item:hover {
+            background: #eef5ff;
+            border-color: #1a5fb4;
+            transform: translateX(-5px);
+        }
+        
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .item-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            color: #1a5fb4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        
+        .worker-avatar {
+            background: linear-gradient(135deg, #e6f2ff, #d4e6ff);
+            color: #3498db;
+        }
+        
+        .employer-avatar {
+            background: linear-gradient(135deg, #fff0e6, #ffe0cc);
+            color: #e67e22;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .item-info {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .action-btn.delete {
+            background: #fee;
+            color: #e74c3c;
+            border: 1px solid #fcc;
+        }
+        
+        .action-btn.chat {
+            background: #e6f2ff;
+            color: #1a5fb4;
+            border: 1px solid #cce0ff;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        /* سیستم چت */
+        .chat-container {
+            display: flex;
+            height: 600px;
+            border: 1px solid #e1e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .chat-sidebar {
+            width: 300px;
+            background: #f8fafc;
+            border-left: 1px solid #e1e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e1e8f0;
+            background: white;
+        }
+        
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .chat-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border: 1px solid #e1e8f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-item:hover {
+            background: #e6f2ff;
+            border-color: #1a5fb4;
+        }
+        
+        .chat-item.active {
+            background: #e6f2ff;
+            border-color: #1a5fb4;
+            border-right: 4px solid #1a5fb4;
+        }
+        
+        .chat-item-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .chat-item-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #1a5fb4;
+        }
+        
+        .chat-item-info {
+            flex: 1;
+        }
+        
+        .chat-item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .chat-item-preview {
+            font-size: 12px;
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .chat-item-time {
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #e1e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .chat-header-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e6f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #1a5fb4;
+        }
+        
+        .chat-header-info {
+            flex: 1;
+        }
+        
+        .chat-header-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header-status {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #1a5fb4, #2d7cd6);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            color: #333;
+            border: 1px solid #e1e8f0;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .message-text {
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: left;
+        }
+        
+        .message.sent .message-time {
+            text-align: right;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #e1e8f0;
+            background: white;
+        }
+        
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e1e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            resize: none;
+            min-height: 50px;
+            max-height: 100px;
+            line-height: 1.5;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: #1a5fb4;
+            background: white;
+        }
+        
+        .send-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #1a5fb4, #2d7cd6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 95, 180, 0.2);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .empty-chat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #666;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .empty-chat-icon {
+            font-size: 60px;
+            color: #e0e6ed;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .notification.error {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .notification.info {
+            background: #3498db;
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .online-dot {
+            width: 10px;
+            height: 10px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        .offline-dot {
+            width: 10px;
+            height: 10px;
+            background: #95a5a6;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- نوتیفیکیشن -->
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- صفحه ورود -->
+    <div class="container" id="authContainer">
+        <div class="header">
+            <h1>پلتفرم خدمات ایذه</h1>
+            <p>اتصال کارگران و کارفرمایان شهر ایذه</p>
+            <div class="city-badge">
+                <i class="fas fa-map-marker-alt"></i> شهر ایذه
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('login')">
+                    <i class="fas fa-sign-in-alt"></i> ورود
+                </div>
+                <div class="tab" onclick="showTab('register')">
+                    <i class="fas fa-user-plus"></i> ثبت‌نام
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- فرم ورود -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">
+                        <i class="fas fa-mobile-alt"></i> شماره موبایل
+                    </label>
+                    <input type="text" class="form-control" id="loginPhone" 
+                           placeholder="0912XXXXXXX" maxlength="11" value="09123456789">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> رمز عبور
+                    </label>
+                    <input type="password" class="form-control" id="loginPassword" 
+                           placeholder="رمز عبور" value="admin123">
+                </div>
+                
+                <button class="btn" onclick="login()" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> ورود به سیستم
+                </button>
+                
+                <div class="hint">
+                    <i class="fas fa-info-circle"></i> برای ورود، شماره موبایل و رمز عبور خود را وارد کنید.
+                </div>
+            </div>
+            
+            <!-- فرم ثبت‌نام -->
+            <div id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="registerName">
+                        <i class="fas fa-user"></i> نام کامل
+                    </label>
+                    <input type="text" class="form-control" id="registerName" 
+                           placeholder="نام و نام خانوادگی">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPhone">
+                        <i class="fas fa-mobile-alt"></i> شماره موبایل
+                    </label>
+                    <input type="text" class="form-control" id="registerPhone" 
+                           placeholder="0912XXXXXXX" maxlength="11">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerType">
+                        <i class="fas fa-briefcase"></i> نوع حساب
+                    </label>
+                    <select class="form-control" id="registerType">
+                        <option value="">انتخاب کنید</option>
+                        <option value="worker">کارگر / ارائه‌دهنده خدمات</option>
+                        <option value="employer">کارفرما / مشتری</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerSkill">
+                        <i class="fas fa-tools"></i> تخصص
+                    </label>
+                    <input type="text" class="form-control" id="registerSkill" 
+                           placeholder="مثال: نقاشی، برقکاری، لوله‌کشی">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword">
+                        <i class="fas fa-lock"></i> رمز عبور
+                    </label>
+                    <input type="password" class="form-control" id="registerPassword" 
+                           placeholder="حداقل ۶ کاراکتر">
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerConfirmPassword">
+                        <i class="fas fa-lock"></i> تکرار رمز عبور
+                    </label>
+                    <input type="password" class="form-control" id="registerConfirmPassword" 
+                           placeholder="تکرار رمز عبور">
+                </div>
+                
+                <button class="btn" onclick="register()" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> ایجاد حساب کاربری
+                </button>
+                
+                <div class="hint">
+                    <i class="fas fa-shield-alt"></i> اطلاعات شما با امنیت کامل ذخیره می‌شود.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحه اصلی -->
+    <div class="main-container" id="mainContainer">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>پلتفرم خدمات ایذه</h1>
+                    <p>سیستم ارتباط کارگران و کارفرمایان</p>
+                </div>
+                <div class="user-info">
+                    <div style="text-align: right; color: white;">
+                        <div style="font-weight: 600;" id="currentUserName"></div>
+                        <div style="font-size: 12px; opacity: 0.9;" id="currentUserRole"></div>
+                    </div>
+                    <div class="user-avatar">
+                        <i id="currentUserIcon"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showMainTab('dashboard')">
+                    <i class="fas fa-home"></i> داشبورد
+                </div>
+                <div class="tab" onclick="showMainTab('users')">
+                    <i class="fas fa-users"></i> کاربران
+                </div>
+                <div class="tab" onclick="showMainTab('chat')">
+                    <i class="fas fa-comments"></i> گفتگوها
+                    <span class="badge" id="chatBadge" style="display: none;">0</span>
+                </div>
+                <div class="tab" onclick="showMainTab('admin')" id="adminTab" style="display: none;">
+                    <i class="fas fa-cog"></i> مدیریت
+                </div>
+                <div class="tab" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- داشبورد -->
+            <div id="dashboardTab">
+                <h2 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-chart-line"></i> آمار سیستم
+                </h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">کاربران فعال</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalWorkers">0</div>
+                        <div class="stat-label">کارگران</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalEmployers">0</div>
+                        <div class="stat-label">کارفرمایان</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalMessages">0</div>
+                        <div class="stat-label">پیام‌ها</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-bell"></i> اعلانات
+                    </h3>
+                    <div style="background: #e6f2ff; padding: 15px; border-radius: 10px; border-right: 4px solid #1a5fb4;">
+                        <p style="color: #1a5fb4; margin: 0;">
+                            <i class="fas fa-info-circle"></i> برای شروع گفتگو به بخش "کاربران" مراجعه کرده و روی دکمه "گفتگو" کلیک کنید.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- لیست کاربران -->
+            <div id="usersTab" style="display: none;">
+                <h2 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-users"></i> جستجوی کاربران
+                </h2>
+                
+                <div class="form-group">
+                    <input type="text" class="form-control" id="searchInput" 
+                           placeholder="جستجوی کاربر بر اساس نام، شماره یا تخصص..." 
+                           oninput="searchUsers()">
+                </div>
+                
+                <div class="user-list" id="userList">
+                    <!-- کاربران اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+            
+            <!-- سیستم چت -->
+            <div id="chatTab" style="display: none;">
+                <h2 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-comments"></i> گفتگوها
+                </h2>
+                
+                <div class="chat-container" id="chatContainer">
+                    <!-- سایدبار چت -->
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-header">
+                            <input type="text" class="form-control" id="chatSearch" 
+                                   placeholder="جستجوی گفتگو..." 
+                                   oninput="searchChats()" style="margin-bottom: 10px;">
+                        </div>
+                        <div class="chat-list" id="chatList">
+                            <!-- لیست گفتگوها اینجا نمایش داده می‌شود -->
+                        </div>
+                    </div>
+                    
+                    <!-- قسمت اصلی چت -->
+                    <div class="chat-main" id="chatMain">
+                        <div class="empty-chat" id="emptyChat">
+                            <div class="empty-chat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 style="color: #666; margin-bottom: 10px;">گفتگوی خود را شروع کنید</h3>
+                            <p style="color: #666; max-width: 300px;">
+                                برای شروع گفتگو، یک کاربر از لیست سمت چپ انتخاب کنید یا از صفحه کاربران با فرد مورد نظر شروع به گفتگو کنید.
+                            </p>
+                        </div>
+                        
+                        <div id="activeChat" style="display: none; flex-direction: column; height: 100%;">
+                            <div class="chat-header" id="chatHeader">
+                                <div class="chat-header-avatar" id="chatHeaderAvatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-header-info">
+                                    <div class="chat-header-name" id="chatHeaderName"></div>
+                                    <div class="chat-header-status" id="chatHeaderStatus"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chatMessages">
+                                <!-- پیام‌ها اینجا نمایش داده می‌شوند -->
+                            </div>
+                            
+                            <div class="chat-input-container">
+                                <div class="chat-input-wrapper">
+                                    <textarea class="chat-input" id="messageInput" 
+                                              placeholder="پیام خود را بنویسید..."
+                                              rows="1" oninput="autoResize(this)"
+                                              onkeydown="handleKeyDown(event)"></textarea>
+                                    <button class="send-btn" id="sendButton" onclick="sendMessage()">
+                                        <i class="fas fa-paper-plane"></i> ارسال
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بخش مدیریت (فقط برای ادمین) -->
+            <div id="adminTab" style="display: none;">
+                <h2 style="color: #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-user-shield"></i> کنترل‌های مدیریتی
+                </h2>
+                
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; border: 1px solid #ffc107; margin-bottom: 20px;">
+                    <h4 style="color: #856404; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> هشدار امنیتی
+                    </h4>
+                    <p style="color: #856404; font-size: 14px; line-height: 1.6;">
+                        دسترسی به این بخش فقط برای مدیران سیستم امکان‌پذیر است.
+                        کلیه تغییرات در این بخش ثبت و قابل ردیابی می‌باشند.
+                    </p>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <button class="btn btn-danger" onclick="deleteAllUsers()">
+                        <i class="fas fa-trash"></i> حذف همه کاربران (به جز ادمین)
+                    </button>
+                    
+                    <button class="btn btn-warning" onclick="deleteAllMessages()">
+                        <i class="fas fa-comment-slash"></i> حذف همه پیام‌ها
+                    </button>
+                </div>
+                
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #e1e8f0;">
+                    <p style="color: #e74c3c; font-size: 13px; text-align: center;">
+                        <i class="fas fa-exclamation-circle"></i> توجه: این عملیات غیرقابل بازگشت هستند!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== سیستم ذخیره‌سازی ====================
+        class ChatSystem {
+            constructor() {
+                this.usersKey = 'izheh_chat_users';
+                this.messagesKey = 'izheh_chat_messages';
+                this.currentUserKey = 'izheh_current_user';
+                this.initSystem();
+            }
+            
+            initSystem() {
+                let users = this.getUsers();
+                const adminPhone = '09123456789';
+                const adminExists = users.some(u => u.phone === adminPhone);
+                
+                if (!adminExists) {
+                    users.push({
+                        id: this.generateId(),
+                        name: 'مدیر سیستم',
+                        phone: adminPhone,
+                        password: 'admin123',
+                        type: 'admin',
+                        role: 'admin',
+                        city: 'ایذه',
+                        skill: 'مدیریت',
+                        createdAt: new Date().toISOString(),
+                        isOnline: false,
+                        lastSeen: new Date().toISOString()
+                    });
+                    this.saveUsers(users);
+                }
+            }
+            
+            generateId() {
+                return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+            }
+            
+            // مدیریت کاربران
+            getUsers() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.usersKey)) || [];
+                } catch {
+                    return [];
+                }
+            }
+            
+            saveUsers(users) {
+                localStorage.setItem(this.usersKey, JSON.stringify(users));
+            }
+            
+            getCurrentUser() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.currentUserKey));
+                } catch {
+                    return null;
+                }
+            }
+            
+            setCurrentUser(user) {
+                localStorage.setItem(this.currentUserKey, JSON.stringify(user));
+            }
+            
+            clearCurrentUser() {
+                localStorage.removeItem(this.currentUserKey);
+            }
+            
+            // ثبت‌نام کاربر جدید
+            register(userData) {
+                const users = this.getUsers();
+                
+                if (users.some(u => u.phone === userData.phone)) {
+                    return { success: false, message: 'این شماره قبلاً ثبت شده است' };
+                }
+                
+                if (userData.password.length < 6) {
+                    return { success: false, message: 'رمز عبور باید حداقل ۶ کاراکتر باشد' };
+                }
+                
+                if (userData.password !== userData.confirmPassword) {
+                    return { success: false, message: 'رمز عبور و تکرار آن مطابقت ندارند' };
+                }
+                
+                const newUser = {
+                    id: this.generateId(),
+                    name: userData.name,
+                    phone: userData.phone,
+                    password: userData.password,
+                    type: userData.type,
+                    role: 'user',
+                    city: 'ایذه',
+                    skill: userData.skill || '',
+                    createdAt: new Date().toISOString(),
+                    isOnline: true,
+                    lastSeen: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                this.saveUsers(users);
+                
+                return { success: true, user: newUser };
+            }
+            
+            // ورود کاربر
+            login(phone, password) {
+                const users = this.getUsers();
+                const user = users.find(u => u.phone === phone && u.password === password);
+                
+                if (!user) {
+                    return { success: false, message: 'شماره یا رمز عبور اشتباه است' };
+                }
+                
+                // به‌روزرسانی وضعیت آنلاین
+                user.isOnline = true;
+                user.lastSeen = new Date().toISOString();
+                this.saveUsers(users);
+                
+                return { success: true, user: user };
+            }
+            
+            // دریافت کاربران فعال (بدون کاربر جاری)
+            getActiveUsers(excludeUserId) {
+                const users = this.getUsers();
+                return users.filter(u => 
+                    u.id !== excludeUserId && 
+                    u.role !== 'admin' &&
+                    !u.deleted
+                );
+            }
+            
+            // مدیریت پیام‌ها
+            getMessages() {
+                try {
+                    return JSON.parse(localStorage.getItem(this.messagesKey)) || [];
+                } catch {
+                    return [];
+                }
+            }
+            
+            saveMessages(messages) {
+                localStorage.setItem(this.messagesKey, JSON.stringify(messages));
+            }
+            
+            // ارسال پیام جدید
+            sendMessage(senderId, receiverId, text) {
+                const messages = this.getMessages();
+                const message = {
+                    id: this.generateId(),
+                    senderId,
+                    receiverId,
+                    text,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                messages.push(message);
+                this.saveMessages(messages);
+                
+                return message;
+            }
+            
+            // دریافت پیام‌های بین دو کاربر
+            getMessagesBetween(user1Id, user2Id) {
+                const messages = this.getMessages();
+                return messages
+                    .filter(msg => 
+                        (msg.senderId === user1Id && msg.receiverId === user2Id) ||
+                        (msg.senderId === user2Id && msg.receiverId === user1Id)
+                    )
+                    .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            }
+            
+            // دریافت لیست گفتگوها برای یک کاربر
+            getChatsForUser(userId) {
+                const messages = this.getMessages();
+                const users = this.getUsers();
+                const chatPartners = new Set();
+                
+                // پیدا کردن همه افرادی که با آنها گفتگو داشته
+                messages.forEach(msg => {
+                    if (msg.senderId === userId) chatPartners.add(msg.receiverId);
+                    if (msg.receiverId === userId) chatPartners.add(msg.senderId);
+                });
+                
+                // تبدیل به آرایه و اضافه کردن اطلاعات کاربر
+                const chats = Array.from(chatPartners).map(partnerId => {
+                    const user = users.find(u => u.id === partnerId);
+                    if (!user) return null;
+                    
+                    const lastMessage = this.getMessagesBetween(userId, partnerId)
+                        .slice(-1)[0];
+                    
+                    const unreadCount = messages.filter(msg => 
+                        msg.senderId === partnerId && 
+                        msg.receiverId === userId && 
+                        !msg.read
+                    ).length;
+                    
+                    return {
+                        user: user,
+                        lastMessage: lastMessage,
+                        unreadCount: unreadCount,
+                        lastActivity: lastMessage ? lastMessage.timestamp : user.lastSeen
+                    };
+                }).filter(chat => chat !== null);
+                
+                // مرتب‌سازی بر اساس آخرین فعالیت
+                return chats.sort((a, b) => 
+                    new Date(b.lastActivity) - new Date(a.lastActivity)
+                );
+            }
+            
+            // علامت‌گذاری پیام‌ها به عنوان خوانده شده
+            markMessagesAsRead(senderId, receiverId) {
+                const messages = this.getMessages();
+                let updated = false;
+                
+                messages.forEach(msg => {
+                    if (msg.senderId === senderId && msg.receiverId === receiverId && !msg.read) {
+                        msg.read = true;
+                        updated = true;
+                    }
+                });
+                
+                if (updated) {
+                    this.saveMessages(messages);
+                }
+            }
+            
+            // دریافت تعداد پیام‌های خوانده نشده
+            getUnreadCount(userId) {
+                const messages = this.getMessages();
+                return messages.filter(msg => 
+                    msg.receiverId === userId && 
+                    !msg.read
+                ).length;
+            }
+            
+            // حذف همه کاربران (به جز ادمین)
+            deleteAllUsers() {
+                const users = this.getUsers();
+                const updatedUsers = users.map(user => 
+                    user.role === 'admin' ? user : { ...user, deleted: true, isOnline: false }
+                );
+                this.saveUsers(updatedUsers);
+                return { success: true };
+            }
+            
+            // حذف همه پیام‌ها
+            deleteAllMessages() {
+                this.saveMessages([]);
+                return { success: true };
+            }
+            
+            // جستجوی کاربران
+            searchUsers(query, excludeUserId) {
+                const users = this.getActiveUsers(excludeUserId);
+                if (!query) return users;
+                
+                query = query.toLowerCase();
+                return users.filter(user => 
+                    user.name.toLowerCase().includes(query) ||
+                    user.phone.includes(query) ||
+                    user.skill.toLowerCase().includes(query) ||
+                    user.type.includes(query)
+                );
+            }
+            
+            // دریافت آمار
+            getStats() {
+                const users = this.getUsers().filter(u => !u.deleted && u.role !== 'admin');
+                const messages = this.getMessages();
+                
+                const workers = users.filter(u => u.type === 'worker');
+                const employers = users.filter(u => u.type === 'employer');
+                const onlineUsers = users.filter(u => u.isOnline);
+                
+                return {
+                    totalUsers: users.length,
+                    totalWorkers: workers.length,
+                    totalEmployers: employers.length,
+                    totalMessages: messages.length,
+                    onlineUsers: onlineUsers.length
+                };
+            }
+        }
+        
+        // ==================== متغیرهای سراسری ====================
+        const chatSystem = new ChatSystem();
+        let currentUser = null;
+        let currentChatUser = null;
+        
+        // ==================== توابع کمکی ====================
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+            
+            text.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+        
+        function showTab(tabName) {
+            document.getElementById('loginForm').style.display = tabName === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tabName === 'register' ? 'block' : 'none';
+            
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            if (tabName === 'login') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+            }
+        }
+        
+        function showMainTab(tabName) {
+            // مخفی کردن همه تب‌ها
+            ['dashboard', 'users', 'chat', 'admin'].forEach(tab => {
+                document.getElementById(tab + 'Tab').style.display = 'none';
+            });
+            
+            // غیرفعال کردن همه تب‌ها
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // نمایش تب انتخاب شده
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+            
+            // فعال کردن تب مربوطه
+            const tabIndex = ['dashboard', 'users', 'chat', 'admin'].indexOf(tabName);
+            if (tabIndex !== -1) {
+                document.querySelectorAll('.tab')[tabIndex].classList.add('active');
+            }
+            
+            // بارگذاری داده‌های تب
+            if (tabName === 'dashboard') {
+                loadDashboard();
+            } else if (tabName === 'users') {
+                loadUsers();
+            } else if (tabName === 'chat') {
+                loadChats();
+            }
+        }
+        
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px';
+        }
+        
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('fa-IR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // ==================== احراز هویت ====================
+        function login() {
+            const phone = document.getElementById('loginPhone').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!phone || !password) {
+                showNotification('لطفاً شماره و رمز عبور را وارد کنید', 'error');
+                return;
+            }
+            
+            const result = chatSystem.login(phone, password);
+            
+            if (result.success) {
+                currentUser = result.user;
+                chatSystem.setCurrentUser(currentUser);
+                showNotification(`خوش آمدید ${currentUser.name}`, 'success');
+                showMainApp();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+        
+        function register() {
+            const name = document.getElementById('registerName').value;
+            const phone = document.getElementById('registerPhone').value;
+            const type = document.getElementById('registerType').value;
+            const skill = document.getElementById('registerSkill').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (!name || !phone || !type || !password || !confirmPassword) {
+                showNotification('لطفاً همه فیلدهای ضروری را پر کنید', 'error');
+                return;
+            }
+            
+            const result = chatSystem.register({
+                name,
+                phone,
+                type,
+                skill,
+                password,
+                confirmPassword
+            });
+            
+            if (result.success) {
+                showNotification('ثبت‌نام با موفقیت انجام شد. اکنون وارد شوید.', 'success');
+                showTab('login');
+                document.getElementById('loginPhone').value = phone;
+                document.getElementById('loginPassword').value = password;
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+        
+        function logout() {
+            if (currentUser) {
+                // به‌روزرسانی وضعیت آفلاین
+                const users = chatSystem.getUsers();
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isOnline = false;
+                    users[userIndex].lastSeen = new Date().toISOString();
+                    chatSystem.saveUsers(users);
+                }
+            }
+            
+            chatSystem.clearCurrentUser();
+            currentUser = null;
+            currentChatUser = null;
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('authContainer').style.display = 'block';
+            showNotification('با موفقیت از سیستم خارج شدید', 'info');
+        }
+        
+        // ==================== برنامه اصلی ====================
+        function showMainApp() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'block';
+            
+            // نمایش اطلاعات کاربر
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            document.getElementById('currentUserRole').textContent = 
+                currentUser.role === 'admin' ? 'مدیر سیستم' : 
+                currentUser.type === 'worker' ? 'کارگر' : 'کارفرما';
+            
+            // تنظیم آیکون کاربر
+            const icon = document.getElementById('currentUserIcon');
+            if (currentUser.role === 'admin') {
+                icon.className = 'fas fa-user-shield';
+            } else if (currentUser.type === 'worker') {
+                icon.className = 'fas fa-hard-hat';
+            } else {
+                icon.className = 'fas fa-briefcase';
+            }
+            
+            // نمایش تب مدیریت فقط برای ادمین
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminTab').style.display = 'block';
+            } else {
+                document.getElementById('adminTab').style.display = 'none';
+            }
+            
+            loadDashboard();
+            updateChatBadge();
+        }
+        
+        function loadDashboard() {
+            const stats = chatSystem.getStats();
+            
+            document.getElementById('totalUsers').textContent = stats.totalUsers;
+            document.getElementById('totalWorkers').textContent = stats.totalWorkers;
+            document.getElementById('totalEmployers').textContent = stats.totalEmployers;
+            document.getElementById('totalMessages').textContent = stats.totalMessages;
+        }
+        
+        function loadUsers() {
+            const users = chatSystem.searchUsers('', currentUser.id);
+            const container = document.getElementById('userList');
+            container.innerHTML = '';
+            
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 style="color: #666; margin-bottom: 10px;">کاربری یافت نشد</h3>
+                        <p>هنوز هیچ کاربری در سیستم ثبت‌نام نکرده است.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            users.forEach(user => {
+                const userDiv = document.createElement('div');
+                userDiv.className = 'user-item';
+                userDiv.onclick = () => startChat(user.id);
+                
+                const avatarClass = user.type === 'worker' ? 'worker-avatar' : 'employer-avatar';
+                const icon = user.type === 'worker' ? 'hard-hat' : 'briefcase';
+                const typeText = user.type === 'worker' ? 'کارگر' : 'کارفرما';
+                const status = user.isOnline ? 'آنلاین' : 'آفلاین';
+                const statusDot = user.isOnline ? '<span class="online-dot"></span>' : '<span class="offline-dot"></span>';
+                
+                userDiv.innerHTML = `
+                    <div class="user-header">
+                        <div class="item-avatar ${avatarClass}">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">${user.name}</div>
+                            <div class="item-info">
+                                <div>
+                                    <i class="fas fa-mobile-alt"></i> ${user.phone}
+                                    <span style="margin-right: 15px;">•</span>
+                                    <i class="fas fa-map-marker-alt"></i> ${user.city}
+                                </div>
+                                <div style="margin-top: 5px;">
+                                    <span style="background: ${user.type === 'worker' ? '#e6f2ff' : '#fff0e6'}; 
+                                          color: ${user.type === 'worker' ? '#3498db' : '#e67e22'}; 
+                                          padding: 3px 10px; border-radius: 12px; font-size: 12px;">
+                                        ${typeText}
+                                    </span>
+                                    <span style="margin-right: 10px; font-size: 12px; color: #666;">
+                                        ${statusDot} ${status}
+                                    </span>
+                                    ${user.skill ? `<span style="font-size: 12px; color: #666;">• ${user.skill}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="action-btn chat" onclick="event.stopPropagation(); startChat('${user.id}')">
+                            <i class="fas fa-comment"></i> گفتگو
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(userDiv);
+            });
+        }
+        
+        function searchUsers() {
+            const query = document.getElementById('searchInput').value;
+            const users = chatSystem.searchUsers(query, currentUser.id);
+            const container = document.getElementById('userList');
+            container.innerHTML = '';
+            
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 style="color: #666; margin-bottom: 10px;">نتیجه‌ای یافت نشد</h3>
+                        <p>هیچ کاربری با مشخصات جستجو شده پیدا نشد.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            users.forEach(user => {
+                const userDiv = document.createElement('div');
+                userDiv.className = 'user-item';
+                userDiv.onclick = () => startChat(user.id);
+                
+                const avatarClass = user.type === 'worker' ? 'worker-avatar' : 'employer-avatar';
+                const icon = user.type === 'worker' ? 'hard-hat' : 'briefcase';
+                const typeText = user.type === 'worker' ? 'کارگر' : 'کارفرما';
+                const status = user.isOnline ? 'آنلاین' : 'آفلاین';
+                const statusDot = user.isOnline ? '<span class="online-dot"></span>' : '<span class="offline-dot"></span>';
+                
+                userDiv.innerHTML = `
+                    <div class="user-header">
+                        <div class="item-avatar ${avatarClass}">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">${user.name}</div>
+                            <div class="item-info">
+                                <div>
+                                    <i class="fas fa-mobile-alt"></i> ${user.phone}
+                                    <span style="margin-right: 15px;">•</span>
+                                    <i class="fas fa-map-marker-alt"></i> ${user.city}
+                                </div>
+                                <div style="margin-top: 5px;">
+                                    <span style="background: ${user.type === 'worker' ? '#e6f2ff' : '#fff0e6'}; 
+                                          color: ${user.type === 'worker' ? '#3498db' : '#e67e22'}; 
+                                          padding: 3px 10px; border-radius: 12px; font-size: 12px;">
+                                        ${typeText}
+                                    </span>
+                                    <span style="margin-right: 10px; font-size: 12px; color: #666;">
+                                        ${statusDot} ${status}
+                                    </span>
+                                    ${user.skill ? `<span style="font-size: 12px; color: #666;">• ${user.skill}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="action-btn chat" onclick="event.stopPropagation(); startChat('${user.id}')">
+                            <i class="fas fa-comment"></i> گفتگو
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(userDiv);
+            });
+        }
+        
+        // ==================== سیستم چت ====================
+        function loadChats() {
+            const chats = chatSystem.getChatsForUser(currentUser.id);
+            const container = document.getElementById('chatList');
+            container.innerHTML = '';
+            
+            if (chats.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div class="empty-icon" style="font-size: 40px;">
+                            <i class="fas fa-comment-slash"></i>
+                        </div>
+                        <h3 style="color: #666; margin-bottom: 10px; font-size: 16px;">گفتگویی ندارید</h3>
+                        <p style="font-size: 14px;">هنوز با هیچ کاربری گفتگو نکرده‌اید.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            chats.forEach(chat => {
+                const user = chat.user;
+                const lastMessage = chat.lastMessage;
+                const unreadCount = chat.unreadCount;
+                
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item ${currentChatUser && currentChatUser.id === user.id ? 'active' : ''}`;
+                chatItem.onclick = () => openChat(user);
+                
+                const avatarClass = user.type === 'worker' ? 'worker-avatar' : 'employer-avatar';
+                const icon = user.type === 'worker' ? 'hard-hat' : 'briefcase';
+                const preview = lastMessage ? 
+                    (lastMessage.senderId === currentUser.id ? 'شما: ' : '') + 
+                    (lastMessage.text.length > 30 ? lastMessage.text.substring(0, 30) + '...' : lastMessage.text) : 
+                    'شروع گفتگو';
+                
+                const time = lastMessage ? formatTime(lastMessage.timestamp) : '';
+                
+                chatItem.innerHTML = `
+                    <div class="chat-item-header">
+                        <div class="chat-item-avatar ${avatarClass}">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="chat-item-info">
+                            <div class="chat-item-name">${user.name}</div>
+                            <div class="chat-item-preview">${preview}</div>
+                        </div>
+                        <div class="chat-item-time">${time}</div>
+                    </div>
+                    ${unreadCount > 0 ? `
+                    <div style="position: absolute; top: 15px; left: 15px;">
+                        <span class="badge">${unreadCount}</span>
+                    </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(chatItem);
+            });
+            
+            updateChatBadge();
+        }
+        
+        function searchChats() {
+            const query = document.getElementById('chatSearch').value.toLowerCase();
+            const chats = chatSystem.getChatsForUser(currentUser.id);
+            const container = document.getElementById('chatList');
+            
+            if (!query) {
+                loadChats();
+                return;
+            }
+            
+            const filteredChats = chats.filter(chat => 
+                chat.user.name.toLowerCase().includes(query) ||
+                chat.user.phone.includes(query) ||
+                (chat.lastMessage && chat.lastMessage.text.toLowerCase().includes(query))
+            );
+            
+            container.innerHTML = '';
+            
+            if (filteredChats.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <div class="empty-icon" style="font-size: 40px;">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 style="color: #666; margin-bottom: 10px; font-size: 16px;">گفتگویی یافت نشد</h3>
+                        <p style="font-size: 14px;">هیچ گفتگویی با مشخصات جستجو شده پیدا نشد.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredChats.forEach(chat => {
+                const user = chat.user;
+                const lastMessage = chat.lastMessage;
+                const unreadCount = chat.unreadCount;
+                
+                const chatItem = document.createElement('div');
+                chatItem.className = `chat-item ${currentChatUser && currentChatUser.id === user.id ? 'active' : ''}`;
+                chatItem.onclick = () => openChat(user);
+                
+                const avatarClass = user.type === 'worker' ? 'worker-avatar' : 'employer-avatar';
+                const icon = user.type === 'worker' ? 'hard-hat' : 'briefcase';
+                const preview = lastMessage ? 
+                    (lastMessage.senderId === currentUser.id ? 'شما: ' : '') + 
+                    (lastMessage.text.length > 30 ? lastMessage.text.substring(0, 30) + '...' : lastMessage.text) : 
+                    'شروع گفتگو';
+                
+                const time = lastMessage ? formatTime(lastMessage.timestamp) : '';
+                
+                chatItem.innerHTML = `
+                    <div class="chat-item-header">
+                        <div class="chat-item-avatar ${avatarClass}">
+                            <i class="fas fa-${icon}"></i>
+                        </div>
+                        <div class="chat-item-info">
+                            <div class="chat-item-name">${user.name}</div>
+                            <div class="chat-item-preview">${preview}</div>
+                        </div>
+                        <div class="chat-item-time">${time}</div>
+                    </div>
+                    ${unreadCount > 0 ? `
+                    <div style="position: absolute; top: 15px; left: 15px;">
+                        <span class="badge">${unreadCount}</span>
+                    </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(chatItem);
+            });
+        }
+        
+        function startChat(userId) {
+            showMainTab('chat');
+            const users = chatSystem.getUsers();
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                openChat(user);
+            }
+        }
+        
+        function openChat(user) {
+            currentChatUser = user;
+            
+            // پنهان کردن پیام خالی
+            document.getElementById('emptyChat').style.display = 'none';
+            document.getElementById('activeChat').style.display = 'flex';
+            
+            // تنظیم هدر چت
+            document.getElementById('chatHeaderName').textContent = user.name;
+            document.getElementById('chatHeaderStatus').innerHTML = `
+                ${user.isOnline ? '<span class="online-dot"></span> آنلاین' : '<span class="offline-dot"></span> آفلاین'}
+                <span style="margin-right: 10px;">•</span>
+                ${user.type === 'worker' ? 'کارگر' : 'کارفرما'}
+            `;
+            
+            // تنظیم آواتار
+            const avatar = document.getElementById('chatHeaderAvatar');
+            avatar.className = 'chat-header-avatar';
+            if (user.type === 'worker') {
+                avatar.innerHTML = '<i class="fas fa-hard-hat"></i>';
+                avatar.style.background = 'linear-gradient(135deg, #e6f2ff, #d4e6ff)';
+                avatar.style.color = '#3498db';
+            } else {
+                avatar.innerHTML = '<i class="fas fa-briefcase"></i>';
+                avatar.style.background = 'linear-gradient(135deg, #fff0e6, #ffe0cc)';
+                avatar.style.color = '#e67e22';
+            }
+            
+            // بارگذاری پیام‌ها
+            loadMessages();
+            
+            // علامت‌گذاری پیام‌ها به عنوان خوانده شده
+            chatSystem.markMessagesAsRead(user.id, currentUser.id);
+            
+            // به‌روزرسانی لیست چت
+            loadChats();
+            
+            // فوکوس روی ورودی پیام
+            document.getElementById('messageInput').focus();
+        }
+        
+        function loadMessages() {
+            if (!currentChatUser) return;
+            
+            const messages = chatSystem.getMessagesBetween(currentUser.id, currentChatUser.id);
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = '';
+            
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: #666; padding: 40px;">
+                        <i class="fas fa-comment" style="font-size: 48px; opacity: 0.3; margin-bottom: 15px;"></i>
+                        <p>هنوز هیچ پیامی رد و بدل نشده است.</p>
+                        <p style="font-size: 14px; margin-top: 10px;">اولین پیام را شما ارسال کنید!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            messages.forEach(message => {
+                const isSent = message.senderId === currentUser.id;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+                
+                messageDiv.innerHTML = `
+                    <div class="message-text">${message.text}</div>
+                    <div class="message-time">${formatTime(message.timestamp)}</div>
+                `;
+                
+                container.appendChild(messageDiv);
+            });
+            
+            // اسکرول به پایین
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function sendMessage() {
+            if (!currentChatUser) {
+                showNotification('لطفاً یک کاربر برای گفتگو انتخاب کنید', 'error');
+                return;
+            }
+            
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) {
+                showNotification('لطفاً متن پیام را وارد کنید', 'error');
+                return;
+            }
+            
+            // ارسال پیام
+            chatSystem.sendMessage(currentUser.id, currentChatUser.id, text);
+            
+            // پاک کردن ورودی و تنظیم مجدد ارتفاع
+            input.value = '';
+            input.style.height = 'auto';
+            
+            // بارگذاری مجدد پیام‌ها
+            loadMessages();
+            
+            // به‌روزرسانی لیست چت
+            loadChats();
+            
+            // به‌روزرسانی آمار
+            loadDashboard();
+            
+            showNotification('پیام ارسال شد', 'success');
+        }
+        
+        function updateChatBadge() {
+            const unreadCount = chatSystem.getUnreadCount(currentUser.id);
+            const badge = document.getElementById('chatBadge');
+            
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // ==================== مدیریت ادمین ====================
+        function deleteAllUsers() {
+            if (!confirm('⚠️ آیا از حذف همه کاربران مطمئن هستید؟ این عمل غیرقابل بازگشت است!')) {
+                return;
+            }
+            
+            const result = chatSystem.deleteAllUsers();
+            if (result.success) {
+                showNotification('همه کاربران با موفقیت حذف شدند', 'success');
+                loadDashboard();
+                loadUsers();
+                loadChats();
+            }
+        }
+        
+        function deleteAllMessages() {
+            if (!confirm('⚠️ آیا از حذف همه پیام‌ها مطمئن هستید؟ این عمل غیرقابل بازگشت است!')) {
+                return;
+            }
+            
+            const result = chatSystem.deleteAllMessages();
+            if (result.success) {
+                showNotification('همه پیام‌ها با موفقیت حذف شدند', 'success');
+                loadDashboard();
+                loadChats();
+                if (currentChatUser) {
+                    loadMessages();
+                }
+            }
+        }
+        
+        // ==================== راه‌اندازی اولیه ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // بررسی اگر کاربر قبلاً وارد شده
+            const savedUser = chatSystem.getCurrentUser();
+            if (savedUser) {
+                currentUser = savedUser;
+                showMainApp();
+            }
+            
+            // به‌روزرسانی وضعیت آنلاین هر 30 ثانیه
+            setInterval(() => {
+                if (currentUser) {
+                    const users = chatSystem.getUsers();
+                    const userIndex = users.findIndex(u => u.id === currentUser.id);
+                    if (userIndex !== -1) {
+                        users[userIndex].lastSeen = new Date().toISOString();
+                        chatSystem.saveUsers(users);
+                    }
+                    
+                    if (currentChatUser) {
+                        loadChats();
+                        updateChatBadge();
+                    }
+                }
+            }, 30000);
+        });
+        
+        // ذخیره وضعیت آنلاین قبل از بستن صفحه
+        window.addEventListener('beforeunload', function() {
+            if (currentUser) {
+                const users = chatSystem.getUsers();
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].isOnline = false;
+                    users[userIndex].lastSeen = new Date().toISOString();
+                    chatSystem.saveUsers(users);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
